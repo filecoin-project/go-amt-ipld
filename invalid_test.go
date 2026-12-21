@@ -61,3 +61,11 @@ func TestInvalidHeightTall(t *testing.T) {
 		require.False(t, found)
 	})
 }
+
+func TestInvalidBitWidthOverflow(t *testing.T) {
+	bs := cbor.NewCborStore(newMockBlocks())
+	for _, bw := range []uint{0, 31, 64, 128} {
+		_, err := NewAMT(bs, UseTreeBitWidth(bw))
+		require.Error(t, err, "expected error for bitWidth=%d", bw)
+	}
+}
