@@ -10,6 +10,10 @@ updates:
       - "/"
     schedule:
       interval: "monthly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
   # Lotus still decodes legacy state with v2
   - package-ecosystem: "gomod"
     target-branch: "release/v2"
@@ -23,3 +27,7 @@ updates:
       - "/"
     schedule:
       interval: "monthly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
